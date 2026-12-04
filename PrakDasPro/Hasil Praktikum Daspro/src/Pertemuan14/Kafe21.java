@@ -24,6 +24,14 @@ public class Kafe21 {
         System.out.println("============================");
         System.out.println("Silahkan pilih Menu yang Anda inginkan ");
     }
+//fungsi yang mengembalikan nilai total harga dan parameter masukan pilihan Menu dan banyak pesanan
+    public static int hitungTotalHargaNoAbsen(int pilihMenu, int banyakItem){
+        int[] hargaItems = {15000 , 20000 , 22000 , 12000 , 10000 , 18000};
+        
+        int hargaTotal = hargaItems[pilihMenu - 1] *banyakItem;
+        return hargaTotal;
+    }
+    //fungsi MAIN
     public static void main(String[] args) {
         Scanner nuha  = new Scanner(System.in);
 //Ubah fungsi main agar nama pelanggan, status member (y/n), dan jam kunjung dibaca dari keyboard menggunakan Scanner,

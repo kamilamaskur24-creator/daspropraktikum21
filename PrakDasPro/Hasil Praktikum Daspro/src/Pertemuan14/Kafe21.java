@@ -25,12 +25,12 @@ public class Kafe21 {
         System.out.println("Silahkan pilih Menu yang Anda inginkan ");
     }
 //fungsi yang mengembalikan nilai total harga dan parameter masukan pilihan Menu dan banyak pesanan
-    public static int hitungTotalHargaNoAbsen(int pilihMenu, int banyakItem){
+    public static int hitungTotalHarga21(int pilihMenu, int banyakItem){
         int[] hargaItems = {15000 , 20000 , 22000 , 12000 , 10000 , 18000};
         if (pilihMenu <1 ||  pilihMenu >6 || banyakItem <=0) {
         }
         int hargaTotal = hargaItems [pilihMenu - 1] * banyakItem;
-        return hargaTotal;
+        
     }
     //fungsi MAIN
     public static void main(String[] args) {
@@ -55,8 +55,8 @@ public class Kafe21 {
         System.out.print("Masukkan jumlah item yang ingin dipesan: ");
         int banyakItem = nuha.nextInt();
 
-        int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
-        System.out.println("Total harga untuk pesanan anda : Rp " + totalBayar);
+        hitungTotalHarga21(pilihanMenu, banyakItem);
+        
         }
     }
 

@@ -19,7 +19,7 @@ public class Kafe21 {
         System.out.println("Silahkan pilih Menu yang Anda inginkan ");
     }
     public static void main(String[] args) {
-        Menu("Budi" , false); 
+    Menu();
          
       
     }

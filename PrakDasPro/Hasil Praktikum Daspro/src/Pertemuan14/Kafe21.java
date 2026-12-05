@@ -27,12 +27,10 @@ public class Kafe21 {
 //fungsi yang mengembalikan nilai total harga dan parameter masukan pilihan Menu dan banyak pesanan
     public static int hitungTotalHarga21(int pilihMenu, int banyakItem){
         int[] hargaItems = {15000 , 20000 , 22000 , 12000 , 10000 , 18000};
-        if (pilihMenu <1 ||  pilihMenu >6 || banyakItem <=0) {
-        }
-        int hargaTotal = hargaItems [pilihMenu - 1] * banyakItem;
-        
+        return hargaItems [pilihMenu - 1] * banyakItem;
     }
-    //fungsi MAIN
+    
+    //=============fungsi MAIN===============
     public static void main(String[] args) {
         Scanner nuha  = new Scanner(System.in);
 //Ubah fungsi main agar nama pelanggan, status member (y/n), dan jam kunjung dibaca dari keyboard menggunakan Scanner,
@@ -49,14 +47,40 @@ public class Kafe21 {
      //lalu dikirim sebagai argumen ke Menu().
         Menu (nama, member , Kunjung);
 
-//Modifikasi fungsi main di dalam class tersebut, dan eksekusi fungsi Menu() dari dalam fungsi main untuk menampilkan daftar menu kafe
-        System.out.print("Masukkan nomor menu yang ingin anda pesan: ");
-        int pilihanMenu = nuha.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = nuha.nextInt();
+    //pengguna dapat memesan lebih dari satu jenis menu (misalnya menu 1 dan 3 sekaligus) dan program menampilkan total keseluruhan pesanan;
+        int hargaTotal = 0;
+        int nomor = 1;
 
-        hitungTotalHarga21(pilihanMenu, banyakItem);
-        
+         while (true) {
+         System.out.print("pesanan ke-" + nomor + "= menu no. " );
+            int pilihMenu= nuha.nextInt();
+
+             if (pilihMenu==0) {
+                break; 
+            }
+            if (pilihMenu <1 ||  pilihMenu >6 ) { 
+                System.out.println("menu tidak tersedia ");
+                continue;
+            }
+            System.out.print("Jumlah item ? = ");
+            int banyakItem= nuha.nextInt();
+
+            if (banyakItem<=0) {
+                System.out.println("harus lebih dari nol");
+            continue;
+            } 
+            int harga = hitungTotalHarga21(pilihMenu, banyakItem);
+            hargaTotal+= harga;
+            System.out.println("Total Harga pesanan ini: Rp " + harga);
+            nomor++;
+       
         }
-    }
+        System.out.println("Total harga untuk pesanan anda : Rp " + hargaTotal);
+        }
+         }
+        
+    
+
+
+
 

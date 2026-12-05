@@ -8,7 +8,8 @@ public  class daftarPengunjung21{
         }
     }
     public static void main(String[] args) {
-        daftarPengunjung();
+        String []tamu = {"Ali" , "Budi" , "Citra"};
+        daftarPengunjung(tamu);
         
     }
 }

@@ -29,6 +29,22 @@ public class Kafe21 {
         int[] hargaItems = {15000 , 20000 , 22000 , 12000 , 10000 , 18000};
         return hargaItems [pilihMenu - 1] * banyakItem;
     }
+    public static double hitungDiskon(int total, String kodePromo, boolean isMember){
+//Jika kodePromo adalah "DISKON50", diskonnya 50%. 
+//Jika "DISKON30", diskonnya 30%. Selain itu, tampilkan "Kode promo invalid" dan tidak ada diskon dari kode promo.
+    double diskon = 0;
+    if (kodePromo.equalsIgnoreCase("DISKON50")) {
+        diskon += total * 0.50;
+    } else if (kodePromo.equalsIgnoreCase("DISKON30")) {
+        diskon += total * 0.30;
+    } else {
+        System.out.println("Kode promo invalid");
+    }
+    if (isMember) {
+        diskon += total * 0.10;
+    }
+    return diskon;}
+
     
     //=============fungsi MAIN===============
     public static void main(String[] args) {
@@ -39,13 +55,13 @@ public class Kafe21 {
 
         System.out.print("Apakah " + nama + " memiliki member ? = ");
         String status = nuha.nextLine();
-        boolean member = status.equalsIgnoreCase("y");
+        boolean isMember = status.equalsIgnoreCase("y");
 
         System.out.print("Jam berapa " + nama + " berkunjung ? = ");
         int Kunjung = nuha.nextInt();
 
      //lalu dikirim sebagai argumen ke Menu().
-        Menu (nama, member , Kunjung);
+        Menu (nama, isMember, Kunjung);
 
     //pengguna dapat memesan lebih dari satu jenis menu (misalnya menu 1 dan 3 sekaligus) dan program menampilkan total keseluruhan pesanan;
         int hargaTotal = 0;
@@ -73,9 +89,19 @@ public class Kafe21 {
             hargaTotal+= harga;
             System.out.println("Total Harga pesanan ini: Rp " + harga);
             nomor++;
-       
-        }
+        } 
+        nuha.nextLine();
+        System.out.print("Masukkan kode promo(DISKON50 / DISKON30) = ");
+        String kodePromo = nuha.nextLine();
+           
+            
+         
+        double diskon = hitungDiskon(hargaTotal, kodePromo, isMember);
+        double harusDibayar = hargaTotal - diskon;
+
         System.out.println("Total harga untuk pesanan anda : Rp " + hargaTotal);
+        System.out.println("Menggunakan diskon sebesar = "+diskon);
+        System.out.println("Yang Harus di bayar: Rp " + harusDibayar);
         }
          }
         

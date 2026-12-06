@@ -11,10 +11,17 @@ public class HitungBalok21 {
         int volume = hitungLuas(a, b) * tinggi;
         return volume;
     }
+    static int  hitungLuasPermukaanBalok (int p , int l , int t){
+        return 2 * hitungLuas(p, l ) + 2 * hitungLuas(p, t) + 2 * hitungLuas(l , t);
+    }
 
     public static void main(String[] args) {
         Scanner nuha = new Scanner(System.in);
-        int p , l , t , L , vol;
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("Balok ke " + i + " = ");
+            
+        int p, l, t;
+
         System.out.println("Masukkan panjang ");
         p = nuha.nextInt();
 
@@ -24,12 +31,14 @@ public class HitungBalok21 {
         System.out.println("Masukkan tinggi ");
         t = nuha.nextInt();
 
-        L = hitungLuas(p, l);
-        System.out.println("Luas persegi panjang adalah " + L);
+        int L = hitungLuasPermukaanBalok(p, l, t);
+        int volume = hitungVolume(t, p, l);
+        
 
-        vol = hitungVolume(p, l , t);
-        System.out.println("Volume balok adalah " + vol);
+        System.out.println("Luas permukaan balok: " + L);
+        System.out.println("Volume balok: " + volume);
 
+    }
         nuha.close();
     }
     
